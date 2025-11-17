@@ -14,7 +14,7 @@ st.write("Satya Prakash | Anjali Kumari | Maika | Prince | Maaz Zama | Rajeev Ku
 st.write("Mentor: **Dr. Premanand Sahu**")
 
 # -----------------------------------------------------------
-#  GOOGLE DRIVE DIRECT DOWNLOAD LINKS  (CORRECTED!)
+#  GOOGLE DRIVE DIRECT DOWNLOAD LINKS (FIXED)
 # -----------------------------------------------------------
 
 MODEL_URL = "https://drive.google.com/uc?export=download&id=16jW26GYlKvxHAcoYHT071SOkY29hILVA"
@@ -25,7 +25,6 @@ CLASS_MAP_URL = "https://drive.google.com/uc?export=download&id=1nuRFIghbB5u9D92
 # -----------------------------------------------------------
 @st.cache_resource
 def load_model():
-
     # Download model
     st.info("Downloading model from Google Drive...")
     model_bytes = requests.get(MODEL_URL).content
@@ -50,13 +49,11 @@ if uploaded_file:
     img = Image.open(uploaded_file).convert("RGB")
     st.image(img, caption="Uploaded Image", width=300)
 
-    # Preprocess
     img_resized = img.resize((224, 224))
     x = np.array(img_resized)
     x = tf.keras.applications.efficientnet.preprocess_input(x)
     x = np.expand_dims(x, axis=0)
 
-    # Predict
     pred = model.predict(x)[0]
     class_idx = np.argmax(pred)
     confidence = float(pred[class_idx])
